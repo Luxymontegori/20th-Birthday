@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Her Memory Wall 💞</title>
+  <link rel="stylesheet" href="photo.css" />
+</head>
+<body>
+  <audio id="bgMusic" src="girl in red - we fell in love in october.mp3" autoplay loop></audio>
+
+  <div class="intro-line"></div>
+  <h1 class="page-title">Her Memory Wall 💖</h1>
+
+  <div class="scroll-container" id="scrollContainer">
+    <div class="photo-wall">
+      <!-- 20 photos -->
+      <div class="memory"><img src="photo1.jpg"><p>The first day I saw that smile 🌸</p></div>
+      <div class="memory"><img src="photo2.png"><p>Every laugh felt like sunshine ☀️</p></div>
+      <div class="memory"><img src="photo3.jpg"><p>Just her, being her 💕</p></div>
+      <div class="memory"><img src="photo4.jpg"><p>Quiet skies, louder hearts 🌙</p></div>
+      <div class="memory"><img src="photo5.jpg"><p>The day everything felt lighter 🌷</p></div>
+      <div class="memory"><img src="photo6.png"><p>That silly face I can’t forget 😄</p></div>
+      <div class="memory"><img src="photo7.jpg"><p>The calm after every storm 💫</p></div>
+      <div class="memory"><img src="photo8.jpg"><p>Every moment with her glows ✨</p></div>
+      <div class="memory"><img src="photo9.png"><p>The world looked softer that day 🌼</p></div>
+      <div class="memory"><img src="photo10.jpg"><p>Every step with her, a story 💌</p></div>
+      <div class="memory"><img src="photo11.jpg"><p>The eyes I never get tired of 💖</p></div>
+      <div class="memory"><img src="photo12.jpg"><p>Her laughter still echoes 💞</p></div>
+      <div class="memory"><img src="photo13.png"><p>The night we stayed up talking 🌙</p></div>
+      <div class="memory"><img src="photo14.jpg"><p>Every glance felt like a melody 🎶</p></div>
+      <div class="memory"><img src="photo15.jpg"><p>feeling her hand in mine, even from afar💫</p></div>
+      <div class="memory"><img src="photo16.jpg"><p>The little things that mean everything 🌸</p></div>
+      <div class="memory"><img src="photo17.jpg"><p>That walk I’ll always remember 🌅</p></div>
+      <div class="memory"><img src="photo18.jpg"><p>The moment time stood still 💗</p></div>
+      <div class="memory"><img src="photo19.jpg"><p>Her sillyness</p></div>
+      <div class="memory"><img src="photo20.jpg"><p>All the love in one lifetime 💖</p></div>
+    </div>
+  </div>
+
+  <h2 class="closing-line">Every memory leads to her — always will. 💌</h2>
+
+ <script>
+  // Reveal animation
+  window.addEventListener("load", () => {
+    const memories = document.querySelectorAll(".memory");
+    memories.forEach((m, i) => {
+      setTimeout(() => m.classList.add("visible"), i * 150);
+    });
+    setTimeout(() => {
+      document.querySelector(".closing-line").classList.add("visible");
+    }, 4000);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You 💌</title>
+  <link rel="stylesheet" href="foru.css" />
+</head>
+<body>
+  <audio id="bgMusic" src="hope.mp3" autoplay loop></audio>
+
+  <div class="wall"></div>
+
+  <!-- Modal -->
+  <div class="note-modal" id="noteModal">
+    <div class="modal-content">
+      <p id="modalText"></p>
+      <button id="closeModal">Close</button>
+    </div>
+  </div>
+
+ <script>
+const wall = document.querySelector(".wall");
+
+// 20 sticky notes dengan pesan unik
+const messages = [
+  "You make my world brighter every single day 🌞",
+  "I love the way you smile, it melts my heart 💖",
+  "Thank you for always being there for me 🌸",
+  "Your laughter is my favorite sound 🎶",
+  "Every moment with you feels magical ✨",
+  "You are the reason my days are happy 🌈",
+  "I hope today is as beautiful as you are 🌷",
+  "You make me believe in love again 💌",
+  "I still remember our first laugh together 🌙",
+  "You’re my calm in the storm 🌊",
+  "No distance can make me love you less 💫",
+  "You’re my favorite person to think about 🥰",
+  "Everything about you is perfect to me 🌟",
+  "I love the way you care for others 💕",
+  "You inspire me to be better every day 🌻",
+  "Even your small gestures mean the world 🌹",
+  "I could spend a thousand lifetimes with you ❤️",
+  "You make my heart race and rest at the same time 💓",
+  "Being with you feels like home 🏡",
+  "You’re the most beautiful part of my life 🌸"
+];
+
+const colors = ["#fff7a1", "#ffd6e0", "#c6f6ff", "#d6ffd8", "#fef3c7"];
+const numNotes = 20;
+let notesRemaining = numNotes;
+
+// Buat sticky notes
+for (let i = 0; i < numNotes; i++) {
+  const note = document.createElement("div");
+  note.classList.add("note");
+
+  const msg = messages[i];
+  note.textContent = msg;
+  note.style.background = colors[i % colors.length];
+
+  const x = Math.random() * 100;
+  const y = Math.random() * 100;
+  const rotate = Math.random() * 40 - 20;
+  note.style.left = `${x}%`;
+  note.style.top = `${y}%`;
+  note.style.transform = `rotate(${rotate}deg)`;
+  note.style.zIndex = Math.floor(Math.random() * 10);
+
+  note.addEventListener("click", () => {
+    openNote(msg, note);
+  });
+
+  wall.appendChild(note);
+}
+
+// Modal
+const modal = document.getElementById("noteModal");
+const modalText = document.getElementById("modalText");
+const closeModal = document.getElementById("closeModal");
+const bgMusic = document.getElementById("bgMusic");
+
+// Surprise button
+const surpriseBtn = document.createElement("button");
+surpriseBtn.textContent = "Klik Me!";
+surpriseBtn.id = "surpriseBtn";
+surpriseBtn.style.opacity = 0;
+surpriseBtn.style.position = "fixed";
+surpriseBtn.style.top = "50%";
+surpriseBtn.style.left = "50%";
+surpriseBtn.style.transform = "translate(-50%, -50%) scale(0.5) rotate(-10deg)";
+surpriseBtn.style.padding = "25px 50px";
+surpriseBtn.style.fontSize = "2rem";
+surpriseBtn.style.border = "none";
+surpriseBtn.style.borderRadius = "20px";
+surpriseBtn.style.background = "#ff4081";
+surpriseBtn.style.color = "#fff";
+surpriseBtn.style.cursor = "pointer";
+surpriseBtn.style.transition = "opacity 1.5s ease, transform 0.6s ease, box-shadow 0.6s ease";
+surpriseBtn.addEventListener("click", () => {
+  const link = document.createElement("a");
+  link.href = "surprise.mp4"; // ganti path videomu
+  link.download = "HappyBirthday.mp4";
+  link.click();
+});
+document.body.appendChild(surpriseBtn);
+
+function openNote(text, note) {
+  modalText.textContent = text;
+  modal.classList.add("show");
+  bgMusic.pause();
+
+  document.querySelectorAll(".note").forEach(n => n.style.zIndex = 1);
+  note.style.zIndex = 0;
+
+  note.classList.add("fall");
+  setTimeout(() => {
+    note.remove();
+    notesRemaining--;
+
+    // Jika semua note jatuh, tampilkan tombol Klik Me! dengan dramatic
+    if (notesRemaining === 0) {
+      surpriseBtn.classList.add("show");
+    }
+  }, 1200);
+}
+
+closeModal.addEventListener("click", () => {
+  modal.classList.remove("show");
+  bgMusic.play();
+});
+
+</script>
+
+</body>
+</html>

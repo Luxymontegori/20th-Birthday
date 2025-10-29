@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Your Gift 🎁</title>
+  <link rel="stylesheet" href="choose.css">
+</head>
+<body>
+<!-- 🌸 Custom Music Player -->
+<div class="music-player">
+  <div class="music-left">
+    <span class="note">🎵</span>
+    <span class="song-title">Birthday Song</span>
+  </div>
+
+  <div class="controls">
+    <button id="playPause"><i class="fa-solid fa-play"></i></button>
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="birthday.mp3" preload="auto"></audio>
+</div>
+
+<!-- Font Awesome for icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+
+  <!-- 🌷 Main Content -->
+  <div class="overlay">
+    <h1>Happy Birthday, My Love 🎂</h1>
+    <p class="subtitle">Choose your special surprise 💖</p>
+
+    <div class="choices">
+      <div class="choice" onclick="selectGift('giftcard.html')">
+        <img src="giftcard.png" alt="Gift Card">
+        <h2>Gift Card</h2>
+      </div>
+
+      <div class="choice" onclick="selectGift('photo.html')">
+        <img src="photo.png" alt="Photo">
+        <h2>Photo</h2>
+      </div>
+
+      <div class="choice" onclick="selectGift('hope.html')">
+        <img src="hope.png" alt="Hope">
+        <h2>For U</h2>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function selectGift(page) {
+      // smooth fade transition before redirect
+      document.body.style.opacity = "0";
+      setTimeout(() => window.location.href = page, 600);
+    }
+
+    // fade-in when page loads
+    window.onload = () => {
+      document.body.style.transition = "opacity 0.6s ease";
+      document.body.style.opacity = "1";
+    };
+    
+  const playPauseBtn = document.getElementById('playPause');
+  const bgMusic = document.getElementById('bgMusic');
+  const progressBar = document.getElementById('progressBar');
+  const icon = playPauseBtn.querySelector('i');
+
+  playPauseBtn.addEventListener('click', () => {
+    if (bgMusic.paused) {
+      bgMusic.play();
+      icon.classList.replace('fa-play', 'fa-pause');
+    } else {
+      bgMusic.pause();
+      icon.classList.replace('fa-pause', 'fa-play');
+    }
+  });
+
+  bgMusic.addEventListener('timeupdate', () => {
+    const progress = (bgMusic.currentTime / bgMusic.duration) * 100;
+    progressBar.style.width = progress + '%';
+  });
+
+  </script>
+</body>
+</html>

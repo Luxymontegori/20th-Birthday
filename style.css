@@ -1,0 +1,189 @@
+/* ===== General Page Style ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #ffe4ec 0%, #fff7f0 100%);
+  color: #5c3c58;
+  text-align: center;
+  margin: 0;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* move everything toward top */
+  position: relative;
+}
+
+/* ===== Title ===== */
+h1 {
+  font-size: 2.8rem;
+  color: #ff7fa8;
+  text-shadow: 0 0 10px #ffd1dc, 0 0 20px #ffe3ed;
+  margin-top: 40px;
+  margin-bottom: 0;
+  animation: float 2.5s ease-in-out infinite;
+  z-index: 50;
+}
+
+/* ===== Container ===== */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh; /* center cake vertically in remaining space */
+  position: relative;
+}
+
+/* ===== Hint Text ===== */
+#hint {
+  font-size: 1.1rem;
+  color: #b86b77;
+  margin-top: 30px;
+  opacity: 0.8;
+  animation: fadeIn 2s ease forwards;
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ===== Cake ===== */
+.cake {
+  position: relative;
+  width: 160px;
+  height: 120px;
+  background: linear-gradient(180deg, #ffb3c6 0%, #ff99b9 100%);
+  border-radius: 10px 10px 0 0;
+  margin: 40px auto;
+  box-shadow: 0 8px 0 #e68a9e, 0 15px 30px rgba(255, 158, 178, 0.3);
+  overflow: visible;
+  animation: gentleBounce 3s ease-in-out infinite;
+  z-index: 10; /* ensures the cake blocks the text */
+}
+
+/* Cake icing */
+.cake::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff6f8 0 10px,
+    #ffe1e9 10px 20px
+  );
+  border-radius: 15px 15px 0 0;
+  box-shadow: inset 0 -3px #ffc2d1;
+}
+
+/* ===== Candle ===== */
+.candle {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 25px;
+  height: 70px;
+  background: linear-gradient(180deg, #fff0c1 0%, #ffe191 100%);
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(255, 217, 140, 0.7);
+}
+
+/* ===== Flame ===== */
+.flame {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #ffec85, #ff9b2f 70%, #ff6a00 90%);
+  box-shadow: 0 0 20px 5px #ffb347;
+  animation: flicker 0.15s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: translateX(-50%) scale(1); opacity: 1; }
+  to { transform: translateX(-50%) scale(1.15); opacity: 0.85; }
+}
+
+/* ===== Animations ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== Confetti (upward) ===== */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: hsl(calc(360 * var(--hue)), 100%, 70%);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ===== Fade Overlay Transition ===== */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+  z-index: 2000;
+}
+
+/* ===== Sparkles ===== */
+@keyframes sparkle {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+/* ===== Exit Animations ===== */
+.fade-out {
+  opacity: 0;
+  transform: translateY(-100px);
+  transition: all 1.5s ease;
+}
+
+.overlay.show {
+  opacity: 1;
+}

@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  width: 100vw;
+  background: url('background.jpg') center/cover no-repeat fixed;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+}
+
+/* subtle gradient overlay for dreamy feel */
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 230, 240, 0.4);
+  backdrop-filter: blur(3px);
+}
+
+/* Photo memories (top right) */
+.photos {
+  position: absolute;
+  top: 40px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  z-index: 2;
+}
+
+.photos img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 5px solid #fff;
+  border-radius: 5px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  transform: rotate(var(--r, 5deg));
+  animation: floatPhoto 6s ease-in-out infinite alternate;
+}
+
+.photos img:nth-child(1) { --r: 10deg; }
+.photos img:nth-child(2) { --r: -7deg; }
+.photos img:nth-child(3) { --r: 5deg; }
+
+@keyframes floatPhoto {
+  from { transform: translateY(0) rotate(var(--r)); }
+  to { transform: translateY(-5px) rotate(var(--r)); }
+}
+
+/* Letter animation */
+/* Letter animation (on the left, tilted to the right) */
+.letter {
+  position: absolute;
+  bottom: -150px;
+  left: -150px;
+  transform: rotate(45deg);
+  animation: slideIn 1.8s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translate(-100%, 100%) rotate(45deg);
+    opacity: 0;
+  }
+  to {
+    transform: translate(0, 0) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+/* Paper styling (unchanged) */
+.paper {
+  width: 400px;
+  height: 550px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(255, 150, 200, 0.4);
+  overflow-y: auto;
+  padding: 20px;
+  transform: rotate(6deg);
+  background-image: url('papertexture.png'); /* 👈 your texture file */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  backdrop-filter: brightness(1.05) contrast(1.1);
+  position: relative;
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.3); /* soft overlay for readability */
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+.content {
+  padding: 40px;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.content::-webkit-scrollbar {
+  width: 5px;
+}
+.content::-webkit-scrollbar-thumb {
+  background: rgba(255, 120, 170, 0.6);
+  border-radius: 10px;
+}
+
+.content h2 {
+  color: #ff4081;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+}
+
+.content p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+  white-space: pre-line;
+}
+
+/* Flower field at bottom */
+.flowers {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: url('flowers.png') repeat-x bottom;
+  background-size: contain;
+  animation: floatFlower 8s linear infinite;
+}
+
+@keyframes floatFlower {
+  from { background-position-x: 0; }
+  to { background-position-x: -300px; }
+}
+
+.video-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+}
+
+#playButton {
+  background: linear-gradient(135deg, #ff80ab, #ff4081);
+  color: white;
+  border: none;
+  font-size: 1.2rem;
+  padding: 15px 35px;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+  transition: all 0.4s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+#playButton:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(255, 105, 180, 0.6);
+}
+
+#giftVideo {
+  display: none;
+  width: 600px;
+  max-width: 90vw;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(255, 150, 200, 0.5);
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.page-title {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.2rem;
+  color: #ff5c93;
+  text-shadow: 0 0 15px rgba(255, 150, 200, 0.4);
+  background: linear-gradient(90deg, #ff8fab, #ff69b4, #ffa6c9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: floatTitle 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatTitle {
+  from {
+    transform: translateX(-50%) translateY(0);
+  }
+  to {
+    transform: translateX(-50%) translateY(-6px);
+  }
+}

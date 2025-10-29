@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Letter for You 💖</title>
+  <link rel="stylesheet" href="giftcard.css">
+</head>
+<body>
+    <h1 class="page-title">A Gift from My Heart 💖</h1>
+  <audio id="bgMusic" src="Bruno Mars - Just The Way You Are (Lyrics) [u7XjPmN-tHw].mp3" autoplay loop></audio>
+
+  <div class="scene">
+    <div class="photos">
+      <img src="p1.jpg" alt="memory 1">
+      <img src="p2.jpg" alt="memory 2">
+      <img src="p3.jpg" alt="memory 3">
+    </div>
+
+    <div class="letter">
+      <div class="paper">
+        <div class="content">
+          <h2>Dear My Love 💌</h2>
+          <p>
+          Happy 20th birthday ❤️
+          I can’t believe you’re already 20. It feels like just yesterday we were laughing over small things, sharing silly moments, and slowly getting to know each other. And now here you are, growing into this incredible person who continues to amaze me every single day. You’re strong, kind, funny, and somehow you make everything brighter just by being you. I hope today reminds you of that — that you’re loved, appreciated, and genuinely admired.
+          I’ve been thinking a lot about what makes you special to me, and honestly… it’s everything. Your smile, your laugh, the way your eyes light up when you talk about something you love — even the little quirks that make you uniquely you. And as I’ve been thinking about that, I’ve also been building something special for you. Something that’s not finished yet, but it’s being made with so much care and love — a little piece of me, crafted just for you. It’s kind of like how we are together: slowly, carefully, beautifully building something meaningful that I hope will last.
+          I can’t wait for you to see it, but more than that, I can’t wait to keep building memories with you, growing together, and discovering all the small moments that make life feel magical. You’re my favorite part of every day, and I feel so lucky that I get to be a part of your life.
+          So today, take it all in. Laugh as much as you can, eat too much cake, make memories that you’ll look back on with a smile, and remember that you are loved more than words can say. I’m proud of you, I care about you, and I’ll always be here cheering for you, supporting you, and yes… building little things for you, just like this website, that try to show even a fraction of how special you are to me.
+          Happy birthday again, my love. Here’s to you, to us, and to everything we’re building together ❤️
+
+          Always,
+          Reyhan
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          </p>
+        </div>
+      </div>
+    </div>
+ <div class="video-container">
+  <button id="playButton">Play Me 💌</button>
+  <video id="giftVideo" src="Spongebob Squarepants - Boys Who Cry.mp4" preload="auto" style="display:none;"></video>
+</div>
+
+<script>
+const playButton = document.getElementById('playButton');
+const video = document.getElementById('giftVideo');
+const bgMusic = document.getElementById('bgMusic');
+
+bgMusic.volume = 0.5; // volume awal
+
+playButton.addEventListener('click', () => {
+  // Hentikan musik
+  bgMusic.pause();
+
+  // Sembunyikan tombol, tampilkan video
+  playButton.style.display = 'none';
+  video.style.display = 'block';
+  video.play();
+});
+
+// Ketika video selesai
+video.addEventListener('ended', () => {
+  video.style.display = 'none';
+  playButton.style.display = 'inline-block';
+  bgMusic.play();
+});
+</script>
+</body>
+</html>
